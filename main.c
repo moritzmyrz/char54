@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 #include "cube.h"
 
 int main(void)
@@ -7,6 +5,6 @@ int main(void)
     Cube cube;
 
     cube_init(&cube);
-    printf("%.*s\n", STICKERS, cube.s);
+    cube_print(&cube);
     return 0;
 }
