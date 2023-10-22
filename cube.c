@@ -21,8 +21,13 @@ static void cycle(Cube *c, const int p[4])
 }
 
 /* The stickers around the edge of a face, moved by a clockwise quarter turn. */
-static const int SIDES[1][3][4] = {
+static const int SIDES[6][3][4] = {
     [U] = { { 18, 36, 45, 9 }, { 19, 37, 46, 10 }, { 20, 38, 47, 11 } },
+    [R] = { { 20, 2, 51, 29 }, { 23, 5, 48, 32 }, { 26, 8, 45, 35 } },
+    [F] = { { 6, 9, 29, 44 }, { 7, 12, 28, 41 }, { 8, 15, 27, 38 } },
+    [D] = { { 24, 15, 51, 42 }, { 25, 16, 52, 43 }, { 26, 17, 53, 44 } },
+    [L] = { { 0, 18, 27, 53 }, { 3, 21, 30, 50 }, { 6, 24, 33, 47 } },
+    [B] = { { 0, 42, 35, 11 }, { 1, 39, 34, 14 }, { 2, 36, 33, 17 } },
 };
 
 /* Clockwise quarter turn, as seen looking straight at the face. */
