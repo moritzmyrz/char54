@@ -1,8 +1,11 @@
 CC ?= cc
 CFLAGS ?= -std=c99 -Wall -Wextra -pedantic -O2
 
-char54: main.c cube.c cube.h
-	$(CC) $(CFLAGS) -o $@ main.c cube.c
+SRC = cube.c moves.c
+HDR = cube.h moves.h
+
+char54: main.c $(SRC) $(HDR)
+	$(CC) $(CFLAGS) -o $@ main.c $(SRC)
 
 clean:
 	rm -f char54
