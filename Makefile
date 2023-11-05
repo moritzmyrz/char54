@@ -7,7 +7,13 @@ HDR = cube.h moves.h
 char54: main.c $(SRC) $(HDR)
 	$(CC) $(CFLAGS) -o $@ main.c $(SRC)
 
-clean:
-	rm -f char54
+test_cube: test.c $(SRC) $(HDR)
+	$(CC) $(CFLAGS) -o $@ test.c $(SRC)
 
-.PHONY: clean
+test: test_cube
+	./test_cube
+
+clean:
+	rm -f char54 test_cube
+
+.PHONY: test clean
