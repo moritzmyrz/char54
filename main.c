@@ -1,4 +1,7 @@
+#define _POSIX_C_SOURCE 200809L
+
 #include <stdio.h>
+#include <unistd.h>
 
 #include "cube.h"
 #include "moves.h"
@@ -20,6 +23,6 @@ int main(int argc, char **argv)
         }
         moves_apply(&cube, moves, n);
     }
-    cube_print(&cube);
+    cube_print(&cube, isatty(STDOUT_FILENO));
     return 0;
 }

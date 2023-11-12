@@ -17,6 +17,6 @@ typedef struct {
 void cube_init(Cube *c);
 void cube_turn(Cube *c, int face);
 int cube_solved(const Cube *c);
-void cube_print(const Cube *c);
+void cube_print(const Cube *c, int color);
 
 #endif
