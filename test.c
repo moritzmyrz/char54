@@ -46,6 +46,8 @@ int main(void)
 {
     Cube c;
     Move m[4];
+    Move s[1000];
+    int clean = 1;
 
     cube_init(&c);
     check(cube_solved(&c), "a new cube is solved");
@@ -79,6 +81,14 @@ int main(void)
     check(moves_parse("R X", m, 4) == -1, "unknown face is rejected");
     check(moves_parse("R 2", m, 4) == -1, "stray digit is rejected");
     check(moves_parse("R U R U R", m, 4) == -1, "too many moves are rejected");
+
+    moves_scramble(s, 1000);
+    for (int i = 1; i < 1000; i++)
+        if (s[i].face == s[i - 1].face ||
+            (i > 1 && s[i].face == s[i - 2].face &&
+             s[i].face % 3 == s[i - 1].face % 3))
+            clean = 0;
+    check(clean, "scrambles have no redundant turns");
 
     if (failures == 0)
         puts("all tests passed");
