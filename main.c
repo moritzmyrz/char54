@@ -11,6 +11,20 @@
 
 #define MAX_MOVES 256
 #define SCRAMBLE_LENGTH 25
+#define MAX_UNDO 1000
+
+/* The cube before each command, oldest first. Full means the oldest is lost. */
+static Cube history[MAX_UNDO];
+static int history_len;
+
+static void remember(const Cube *cube)
+{
+    if (history_len == MAX_UNDO) {
+        memmove(history, history + 1, sizeof history - sizeof history[0]);
+        history_len--;
+    }
+    history[history_len++] = *cube;
+}
 
 /* Runs one command or move sequence. Returns 0 if it could not be read. */
 static int run(Cube *cube, const char *text)
@@ -18,7 +32,15 @@ static int run(Cube *cube, const char *text)
     Move moves[MAX_MOVES];
     int n;
 
+    if (strcmp(text, "undo") == 0) {
+        if (history_len > 0)
+            *cube = history[--history_len];
+        else
+            puts("Nothing to undo.");
+        return 1;
+    }
     if (strcmp(text, "reset") == 0) {
+        remember(cube);
         cube_init(cube);
         return 1;
     }
@@ -33,6 +55,8 @@ static int run(Cube *cube, const char *text)
         fprintf(stderr, "char54: cannot read moves: %s\n", text);
         return 0;
     }
+    if (n > 0)
+        remember(cube);
     moves_apply(cube, moves, n);
     return 1;
 }
@@ -41,7 +65,7 @@ static void play(Cube *cube, int color)
 {
     char line[1024];
 
-    puts("Moves: U R F D L B, with ' or 2. Also: scramble, reset, quit.");
+    puts("Moves: U R F D L B, with ' or 2. Also: scramble, undo, reset, quit.");
     cube_print(cube, color);
     for (;;) {
         printf("> ");
